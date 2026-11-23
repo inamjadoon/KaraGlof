@@ -97,7 +97,7 @@ export default function MapPage() {
   return (
     <div className="space-y-4">
       <aside className="bg-sky-50 border border-sky-200 rounded p-3 text-sm">
-        <strong>New here? The 30-second summary.</strong> This research prototype ranks 552 glacial lakes in the
+        <strong>Summary.</strong> This research prototype ranks 552 glacial lakes in the
         Karakoram by susceptibility to an outburst flood, and replays weekly warning signs before the 2022 Shisper
         outburst. Honest result: the ranking recognises lakes that burst again and again, and warning signs are limited
         by how well satellites can see ice-covered lakes.{" "}

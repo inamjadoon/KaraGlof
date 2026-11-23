@@ -10,7 +10,7 @@ export function Disclaimer() {
     <div role="note" className="bg-amber-100 border-b border-amber-300 px-4 py-2 text-sm text-amber-950">
       <strong>Research prototype, not an official warning.</strong> It shows lake susceptibility and
       warning signs from satellite data; it is not a flood alert and must not be used for evacuation
-      decisions. Data release {data?.data_version ?? "…"}.
+      decisions..
     </div>
   );
 }
