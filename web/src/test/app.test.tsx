@@ -18,7 +18,7 @@ function withProviders(ui: React.ReactNode) {
 afterEach(() => vi.unstubAllGlobals());
 
 describe("disclaimer banner (project rule: on every page)", () => {
-  it("says research prototype, not an official warning, and shows the data release", async () => {
+  it("says research prototype, not an official warning; the footer shows the data release", async () => {
     vi.stubGlobal("fetch", vi.fn(async () => new Response(JSON.stringify({ data_version: "data-v1" }))));
     withProviders(
       <Routes>

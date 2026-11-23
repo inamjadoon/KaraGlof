@@ -5,14 +5,19 @@ import { GITHUB_URL } from "../lib/format";
 // Project rule: every page says it is a research prototype, not an official warning,
 // and uses the words "susceptibility" and "warning signs" only.
 export function Disclaimer() {
-  const { data } = useMetrics();
   return (
     <div role="note" className="bg-amber-100 border-b border-amber-300 px-4 py-2 text-sm text-amber-950">
       <strong>Research prototype, not an official warning.</strong> It shows lake susceptibility and
       warning signs from satellite data; it is not a flood alert and must not be used for evacuation
-      decisions..
+      decisions.
     </div>
   );
+}
+
+// NFR-2: the app shows which data release is on screen (here, in the footer).
+function DataRelease() {
+  const { data } = useMetrics();
+  return <>Data release {data?.data_version ?? "…"}</>;
 }
 
 const links = [
@@ -53,7 +58,7 @@ export default function Layout() {
         <Outlet />
       </main>
       <footer className="text-xs text-stone-500 text-center py-4 border-t border-stone-200">
-        KaraGLOF · Hunza, Shimshal and Shigar basins, Karakoram · code MIT, data CC BY 4.0 ·{" "}
+        KaraGLOF · Hunza, Shimshal and Shigar basins, Karakoram · <DataRelease /> · code MIT, data CC BY 4.0 ·{" "}
         <a href={GITHUB_URL} className="underline">
           source on GitHub
         </a>
