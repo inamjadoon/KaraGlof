@@ -1,0 +1,57 @@
+# Publish the website on GitHub Pages, free and always awake, on every push to main.
+# 1) the real FastAPI app saves all its answers as JSON (api/export_static.py),
+# 2) the React site is built in static mode to read those files,
+# 3) GitHub Pages serves the result at https://<user>.github.io/KaraGlof/.
+name: Publish website
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Save every API answer as a static file
+        run: |
+          pip install fastapi==0.115.6 pydantic==2.10.3 pandas==2.2.3 httpx==0.28.1
+          python api/export_static.py
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - name: Build the website in static mode
+        working-directory: web
+        env:
+          VITE_DATA_MODE: static
+          VITE_BASE: /${{ github.event.repository.name }}/
+        run: npm ci && npm run build
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: web/dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

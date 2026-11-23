@@ -1,0 +1,8 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Leaflet tooltips: readable text on the map */
+.leaflet-tooltip {
+  font-size: 12px;
+}

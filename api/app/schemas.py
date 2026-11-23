@@ -116,6 +116,7 @@ class CaseItem(BaseModel):
     event_date: date | None
     lead_time_days: int | None
     false_alarms: int
+    period: str | None = None   # tuning years (in-sample), 2022 replay, or after the freeze
 
 
 class CasesResponse(BaseModel):

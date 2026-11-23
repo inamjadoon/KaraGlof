@@ -6,6 +6,20 @@ Hunza, Shimshal and Shigar basins of the Karakoram, Pakistan, covering 2000–20
 > **Research prototype — not an official warning.** KaraGLOF ranks lake *susceptibility* and shows
 > weekly *warning signs*. It never predicts floods and is not an official alert system.
 
+**Live site:** https://inamjadoon.github.io/KaraGlof/ (start with *About this project*).
+
+### Key findings
+- **Data:** 552 glacial lakes, 20 recorded outbursts (2000–2025), 26 years of lake area, glacier speed and
+  climate, with an automated check that no clue uses future data.
+- **Yearly ranking:** every lake that burst in 2020–2025 was in that year's top 10 (LightGBM PR-AUC 0.48 vs
+  0.0015 for a random list), but leave-one-lake-out shows the model recognises the lakes that burst again
+  and again rather than learning signs that transfer to new lakes. Glacier-surge clues: inconclusive.
+- **Weekly warning signs:** with thresholds frozen on 2015–2021, the rules raised warnings 5–6 weeks before
+  the 2022 Shisper outburst, but the ice-covered lake then vanished from optical images, so no warning led
+  into the outburst. Radar (Sentinel-1) did not see the lake at all.
+- **Main lesson:** the bottleneck is *seeing* ice-dammed lakes from free satellite data, and the small number
+  of outbursts, not the models.
+
 It has two tiers:
 
 - **Tier 1 — yearly susceptibility:** a LightGBM model ranks every mapped glacial lake each year,
@@ -26,8 +40,10 @@ All satellite processing and modelling happens **once in Google Colab** (Earth E
 3. **Web app:** a read-only FastAPI service (`api/`) serves the files over `/api/v1`, and a
    React + TypeScript + Leaflet single-page app (`web/`) displays them.
 
-The full requirements are in [docs/PRD.md](docs/PRD.md) and the technical design in
-[docs/SPECS.md](docs/SPECS.md) — read SPECS before writing any code.
+**Publishing:** `api/export_static.py` asks the real FastAPI app for every answer the website needs and
+saves them as JSON files; the website is built to read those files and is published on GitHub Pages by
+`.github/workflows/pages.yml` on every push to `main`. No server is needed, so the site never sleeps.
+`.github/workflows/ci.yml` runs every lint check and test on every push.
 
 ## Repository layout
 
@@ -51,7 +67,7 @@ KaraGlof/
 
 ## Setup (local)
 
-Requires Python 3.11+ (and Node 20+ for the web app, once it exists).
+Requires Python 3.11+ and Node 20+.
 
 ```bash
 pip install -r requirements.txt   # pinned versions (NFR-1)
@@ -61,12 +77,24 @@ pip install -e .                  # makes the karaglof package importable
 ```bash
 python -m pytest                                  # tests
 python -m ruff check .                            # lint
+python api/release_data.py                        # copy the notebook results into api/data
 uvicorn app.main:app --app-dir api --reload       # API at http://localhost:8000/docs
+```
+
+Web app (in a second terminal, while the API runs):
+
+```bash
+cd web
+npm install
+npm run dev        # http://localhost:5173 (calls to /api go to the API on port 8000)
+npm test           # Vitest
+npm run lint       # ESLint
+npm run build      # type-check + production build into web/dist
 ```
 
 ## Research integrity
 
-The rules that make this research defensible (see AGENTS.md for the full list):
+The rules that make this research defensible:
 
 - Time-based split only: train 2000–2017, validate 2018–2019, test 2020–2025; the test set is
   scored once.
@@ -79,8 +107,8 @@ The rules that make this research defensible (see AGENTS.md for the full list):
 
 ## Status
 
-**v0.5: read-only API on sample data, with tests.** Notebooks and the web app are not written
-yet. See the milestone plan in PRD §7 and the step-by-step log in [PROJECT_LOG.md](PROJECT_LOG.md).
+**v0.9:** all five notebooks run, the dataset is frozen, both tiers are evaluated, and the website is live
+on the real results. Remaining for v1.0: Zenodo DOI for the dataset, write-up and slides.
 
 ## Licence
 

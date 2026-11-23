@@ -83,7 +83,9 @@ def test_alerts_date_filter(client):
 
 def test_cases_match_metrics(client):
     cases = get_ok(client, "/api/v1/cases")["cases"]
-    assert cases == METRICS["tier2"]["cases"]
+    # "period" is optional: the sample cases have none, the real ones do
+    without_period = [{k: v for k, v in c.items() if k != "period"} for c in cases]
+    assert without_period == METRICS["tier2"]["cases"]
 
 
 def test_download_csv(client):
