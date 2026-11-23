@@ -11,10 +11,21 @@ notebook 05 with karaglof.rules), never recomputed here.
 from __future__ import annotations
 
 import json
+import math
 from datetime import date
 from pathlib import Path
 
 import pandas as pd
+
+
+def _num(value) -> float | None:
+    """A number for JSON, or None when the release left it empty (a cloudy week,
+    a lake-year with too few clear looks). Empty is never turned into 0."""
+    if value is None:
+        return None
+    value = float(value)
+    return None if math.isnan(value) else value
+
 
 RELEASED_FILES = [
     "lakes.csv",
@@ -139,7 +150,7 @@ class DataStore:
         events = self.events[self.events["lake_id"] == lake_id]
         return {
             "area_history": [
-                {"year": int(r.year), "area_km2": float(r.area_km2),
+                {"year": int(r.year), "area_km2": _num(r.area_km2),
                  "filled": bool(r.filled)}
                 for r in area.sort_values("year").itertuples(index=False)
             ],
@@ -183,8 +194,8 @@ class DataStore:
             week = self.week_by_key.get((lake_id, r.week_start), None)
             rows.append({
                 "week_start": r.week_start,
-                "area_km2": float(week.area_km2) if week is not None else None,
-                "t2m_anomaly_c": float(week.t2m_anomaly_c) if week is not None else None,
+                "area_km2": _num(week.area_km2) if week is not None else None,
+                "t2m_anomaly_c": _num(week.t2m_anomaly_c) if week is not None else None,
                 "level": r.level,
                 "reasons": list(r.reasons),
             })

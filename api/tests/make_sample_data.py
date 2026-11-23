@@ -1,9 +1,9 @@
-"""Generate the sample released files served by the API (this directory).
+"""Generate the sample released files used by the API tests (api/tests/sample_data).
 
 Run from the repository root after `pip install -e .` (or rely on the
 sys.path fallback below):
 
-    python api/data/make_sample_data.py
+    python api/tests/make_sample_data.py
 
 Every file matches the released-file schemas in docs/SPECS.md §3 so the real
 notebook outputs can replace them later without code changes. All values are
@@ -11,8 +11,8 @@ synthetic but internally consistent: alert levels are computed by the real
 frozen rules in karaglof.rules, lead times in metrics.json match the alerts,
 and ranking ranks follow the scores.
 
-The real pipeline overwrites these files (see docs/SPECS.md §4); this script
-only exists to regenerate believable samples.
+The real files are released into api/data by api/release_data.py; this
+script only exists so the API tests run on small, known, believable data.
 """
 
 from __future__ import annotations
@@ -35,7 +35,7 @@ from karaglof.rules import (  # noqa: E402
     lead_time_days,
 )
 
-DATA_DIR = Path(__file__).resolve().parent
+DATA_DIR = Path(__file__).resolve().parent / "sample_data"
 WEEK = timedelta(weeks=1)
 
 LAKES = [

@@ -44,7 +44,7 @@ class FeatureCollection(BaseModel):
 
 class AreaHistoryPoint(BaseModel):
     year: int
-    area_km2: float
+    area_km2: float | None      # empty when the season had too few clear looks
     filled: bool
 
 

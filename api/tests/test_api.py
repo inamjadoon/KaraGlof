@@ -1,11 +1,11 @@
-"""API checks from SPECS §9, run against the sample data in api/data."""
+"""API checks from SPECS §9, run against the sample data in api/tests/sample_data."""
 
 import json
 from pathlib import Path
 
 import pytest
 
-DATA_DIR = Path(__file__).resolve().parents[1] / "data"
+DATA_DIR = Path(__file__).resolve().parent / "sample_data"
 METRICS = json.loads((DATA_DIR / "metrics.json").read_text("utf-8"))
 SHISPER = "KG-HUN-001"
 
