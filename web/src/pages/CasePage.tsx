@@ -51,11 +51,11 @@ function LeadTimeCard({ c, note }: { c: Case; note?: string }) {
 }
 
 const SHISPER_2022_NOTE =
-  "What happened: the rules raised amber on 28 March and red on 4 April 2022 (5–6 weeks early), when the lake " +
-  "suddenly appeared and grew. In late April the ice- and iceberg-covered lake was mostly invisible to optical " +
+  "What happened: the rules raised amber on 28 March and red on 4 April 2022, when the measured lake " +
+  "suddenly appeared and grew. Similar alerts were common in ordinary weeks, so these are not counted as a warning. In late April the ice- and iceberg-covered lake was mostly invisible to optical " +
   "satellites (0.05 km² measured vs 0.33 km² mapped on high-resolution Planet imagery on 2 May), the warning " +
   "lapsed, and so by the frozen definition no warning led into the 7 May outburst. The May 2022 heatwave " +
-  "(+5 °C) was measured. The limit is seeing the lake, not the rule.";
+  "(+5 °C) was measured. Under-measuring the ice-covered lake is one likely cause of the miss.";
 
 export default function CasePage() {
   const { caseId = "shisper-2022" } = useParams();

@@ -10,22 +10,25 @@ Hunza, Shimshal and Shigar basins of the Karakoram, Pakistan, covering 2000–20
 
 ### Key findings
 - **Data:** 552 glacial lakes, 20 recorded outbursts (2000–2025), 26 years of lake area, glacier speed and
-  climate, with an automated check that no clue uses future data.
+  climate. An automated check confirms that each year's features use only earlier data (the lake list and the
+  weekly-lake outlines still use some later information; see Limitations below).
 - **Yearly ranking:** every lake that burst in 2020–2025 was in that year's top 10 (LightGBM PR-AUC 0.48 vs
-  0.0015 for a random list), but leave-one-lake-out shows the model recognises the lakes that burst again
+  0.0015 for a random list and 0.37 for a ranking by the number of past outbursts), but leave-one-lake-out shows the model recognises the lakes that burst again
   and again rather than learning signs that transfer to new lakes. Glacier-surge clues: inconclusive.
-- **Weekly warning signs:** with thresholds frozen on 2015–2021, the rules raised warnings 5–6 weeks before
-  the 2022 Shisper outburst, but the ice-covered lake then vanished from optical images, so no warning led
-  into the outburst. Radar (Sentinel-1) did not see the lake at all.
-- **Main lesson:** the bottleneck is *seeing* ice-dammed lakes from free satellite data, and the small number
-  of outbursts, not the models.
+- **Weekly warning signs:** with thresholds frozen on 2015–2021, the rules did not warn of the 2022 Shisper
+  outburst. They raised amber and red in March–April 2022, but those alerts lapsed, and similar alerts were
+  common on ordinary weeks (most raised weeks were false alarms). Optical images under-measured the
+  ice-covered lake, and the simple radar method tested did not separate full from empty.
+- **Main lesson:** with free satellite data and outbursts at only 3 lakes, neither tier is reliable. Poor
+  measurement of ice-covered lakes, cloudy weeks and the few outbursts all contribute; this study does not
+  separate their effects.
 
 It has two tiers:
 
 - **Tier 1 — yearly susceptibility:** a LightGBM model ranks every mapped glacial lake each year,
   with SHAP explanations for the top drivers.
 - **Tier 2 — weekly warning signs:** transparent rules (lake growth plus heat) are computed each week
-  for three ice-dammed lakes: Shisper, Khurdopin and Passu.
+  for three lakes with recorded outbursts: Shisper and Khurdopin (ice-dammed) and Passu.
 
 ## How it works
 
@@ -98,12 +101,21 @@ The rules that make this research defensible:
 
 - Time-based split only: train 2000–2017, validate 2018–2019, test 2020–2025; the test set is
   scored once.
-- No leakage: a Tier 1 feature for year Y uses only data up to 31 December of year Y−1, enforced
-  by an automated test.
+- Time lag: a Tier 1 feature for year Y uses only data up to 31 December of year Y−1, checked by an
+  automated test. (This test covers feature values only, not the lake list or the Tier 2 outlines.)
 - Class imbalance is handled with class weights — never synthetic samples (SMOTE).
 - Reported metrics are PR-AUC, recall at top-10, Brier score and bootstrap 95% CIs — never accuracy.
 - No Sentinel-2 before 2017; Landsat 5/7/8/9 is used for 2000–2016.
 - Tier 2 thresholds are tuned on 2015–2021 and frozen before the Shisper 2022 replay.
+
+## Limitations
+
+- Outbursts come from only 3 lakes, and the test positives from 2 of them, so confidence intervals are wide.
+- The lake list uses water seen up to 2021, and the Shisper and Khurdopin outlines were mapped from
+  outbursts up to 2022, so some later information enters the inputs.
+- The glacier-speed feature was changed after it missed Shisper's 2019 surge.
+- 28.5% of measured lake-years have an area of exactly 0 km²; small lakes may be missed.
+- Results are an exploratory baseline, not a validated warning system.
 
 ## Status
 
@@ -112,5 +124,7 @@ on the real results. Remaining for v1.0: Zenodo DOI for the dataset, write-up an
 
 ## Licence
 
-Code under the [MIT License](LICENSE); derived datasets under CC BY 4.0. Every data source is
-credited on the app's Data page.
+Code under the [MIT License](LICENSE); derived datasets under CC BY 4.0, except the `river_upa_km2` column in
+`data/labels/lakes_excluded.csv`, which comes from MERIT Hydro (Yamazaki et al., 2019,
+doi:10.1029/2019WR024873) and stays under MERIT Hydro's licence (CC BY-NC 4.0 or ODbL 1.0). Every data
+source is credited on the app's Data page.

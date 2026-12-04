@@ -68,14 +68,15 @@ export default function AboutPage() {
             interval includes zero.
           </li>
           <li>
-            <strong>Weekly warning signs:</strong> before the 2022 Shisper outburst the rules raised amber and red 5–6
-            weeks early, but then the ice-covered lake disappeared from the satellite images, so no warning led into the
-            outburst. In 2025 the lake was not seen at all. Many false alarms came from frozen lakes in winter.
+            <strong>Weekly warning signs:</strong> the frozen rules did not warn of the 2022 Shisper outburst. They
+            raised amber and red in March–April 2022, but those alerts lapsed, and similar alerts were common in ordinary
+            weeks: most raised weeks were false alarms. In 2025 the lake was not seen at all.
           </li>
           <li>
-            <strong>Main lesson:</strong> the bottleneck is <em>seeing</em> ice-dammed lakes from space (optical
-            satellites miss ice-covered water, radar did not see Shisper at all) and the small number of outbursts, not
-            the models. Every result was tested strictly: time-based split, test scored once, rules frozen before 2022.
+            <strong>Main lesson:</strong> with free satellite data and outbursts at only 3 lakes, neither tier is
+            reliable. Optical satellites under-measure ice-covered lakes, the simple radar method tested did not separate
+            full from empty, and cloud hides many weeks; this study does not separate these causes. Results were tested
+            with a time-based split, the test scored once, and rules frozen before 2022.
           </li>
         </ul>
       </section>
