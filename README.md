@@ -1,5 +1,7 @@
 # KaraGLOF
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24817380.svg)](https://doi.org/10.5281/zenodo.24817380)
+
 A research-prototype web application for **Glacial Lake Outburst Flood (GLOF) susceptibility** in the
 Hunza, Shimshal and Shigar basins of the Karakoram, Pakistan, covering 2000–2025.
 
@@ -7,6 +9,9 @@ Hunza, Shimshal and Shigar basins of the Karakoram, Pakistan, covering 2000–20
 > weekly *warning signs*. It never predicts floods and is not an official alert system.
 
 **Live site:** https://inamjadoon.github.io/KaraGlof/ (start with *About this project*).
+
+**Cite:** Khan, I. U. (2026). *KaraGLOF: glacial lake outburst susceptibility and warning-sign dataset and code,
+Hunza–Shimshal–Shigar (Karakoram), 2000–2025* (v1.0.0). Zenodo. https://doi.org/10.5281/zenodo.24817380
 
 ### Key findings
 - **Data:** 552 glacial lakes, 20 recorded outbursts (2000–2025), 26 years of lake area, glacier speed and
@@ -119,8 +124,9 @@ The rules that make this research defensible:
 
 ## Status
 
-**v0.9:** all five notebooks run, the dataset is frozen, both tiers are evaluated, and the website is live
-on the real results. Remaining for v1.0: Zenodo DOI for the dataset, write-up and slides.
+**v1.0.0 (December 2026):** all five notebooks run, the dataset is frozen, both tiers are evaluated, the
+website is live on the real results, and the code and data are archived on Zenodo
+(doi:10.5281/zenodo.24817380). Next: an EGU27 abstract and a preprint.
 
 ## Licence
 

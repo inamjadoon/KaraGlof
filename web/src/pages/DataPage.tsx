@@ -21,7 +21,7 @@ const SOURCES = [
   ["NASADEM", "NASA JPL"],
 ];
 
-// Data (SPECS §7): downloads, sources and licences. The Zenodo DOI is added at v1.0.
+// Data (SPECS §7): downloads, sources and licences, with the Zenodo DOI (concept DOI: all versions).
 export default function DataPage() {
   return (
     <article className="space-y-6 max-w-4xl">
@@ -39,8 +39,11 @@ export default function DataPage() {
           ))}
         </ul>
         <p className="text-sm mt-3">
-          Dataset DOI (Zenodo): <em>to be published with release v1.0</em>. Code and the full pipeline (Colab notebooks
-          01–05) are on <a href={GITHUB_URL} className="underline">GitHub</a>.
+          Code and data archived on Zenodo:{" "}
+          <a href="https://doi.org/10.5281/zenodo.24817380" className="underline font-semibold">
+            doi:10.5281/zenodo.24817380
+          </a>
+          . Code and the full pipeline (Colab notebooks 01–05) are on <a href={GITHUB_URL} className="underline">GitHub</a>.
         </p>
       </section>
       <section>
@@ -55,7 +58,10 @@ export default function DataPage() {
             ))}
           </tbody>
         </table>
-        <p className="text-sm mt-3">Licences: code MIT; derived data CC BY 4.0. Please credit the sources above.</p>
+        <p className="text-sm mt-3">
+          Licences: code MIT; derived data CC BY 4.0, except the upstream-area values from MERIT Hydro, which keep MERIT
+          Hydro's licence (CC BY-NC 4.0 or ODbL 1.0). Please credit the sources above.
+        </p>
       </section>
     </article>
   );
