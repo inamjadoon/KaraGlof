@@ -1,0 +1,8 @@
+lake,date,period,lead_time_days,detected
+Khurdopin,2017-07-28,tuning 2015-2021 (in-sample),,False
+Khurdopin,2018-05-10,tuning 2015-2021 (in-sample),,False
+Khurdopin,2019-05-10,tuning 2015-2021 (in-sample),11.0,True
+Shisper,2019-06-22,tuning 2015-2021 (in-sample),,False
+Shisper,2020-05-29,tuning 2015-2021 (in-sample),11.0,True
+Shisper,2022-05-07,REPLAY 2022 (frozen),,False
+Shisper,2025-08-10,after freeze 2023-2025 (frozen),,False
