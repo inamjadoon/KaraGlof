@@ -141,8 +141,9 @@ export default function MethodPage() {
         <h2 className="text-lg font-semibold">Limitations</h2>
         <ul className="list-disc ml-5 text-sm space-y-1">
           <li>Only 20 outbursts, at 3 lakes: no general yearly susceptibility model can be learned from this data.</li>
-          <li>Ice- and iceberg-covered lakes are missed or underestimated by optical satellites, and Sentinel-1 radar did
-            not see the Shisper lake at all; about a third of weeks are cloudy.</li>
+          <li>Ice- and iceberg-covered lakes are missed or underestimated by optical satellites, and a simple Sentinel-1
+            radar dark-water threshold could not map the Shisper lake (its average signal was only 1–2 dB lower when full);
+            about a third of weeks are cloudy.</li>
           <li>The global Landsat water layer (JRC GSW) misses short-lived ice-dammed lakes; Tier 2 outlines were mapped
             from Sentinel-2 instead.</li>
           <li>ITS_LIVE annual glacier speeds end in 2022 and underestimate peak surge speeds.</li>

@@ -74,8 +74,9 @@ export default function AboutPage() {
           </li>
           <li>
             <strong>Main lesson:</strong> with free satellite data and outbursts at only 3 lakes, neither tier is
-            reliable. Optical satellites under-measure ice-covered lakes, the simple radar method tested did not separate
-            full from empty, and cloud hides many weeks; this study does not separate these causes. Results were tested
+            reliable. Optical satellites under-measure ice-covered lakes, a simple radar dark-water threshold could not map
+            the Shisper lake (though its average radar signal was 1–2 dB lower when full), and cloud hides many weeks;
+            this study does not separate these causes. Results were tested
             with a time-based split, the test scored once, and rules frozen before 2022.
           </li>
         </ul>

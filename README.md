@@ -23,7 +23,8 @@ Hunza–Shimshal–Shigar (Karakoram), 2000–2025* (v1.0.0). Zenodo. https://do
 - **Weekly warning signs:** with thresholds frozen on 2015–2021, the rules did not warn of the 2022 Shisper
   outburst. They raised amber and red in March–April 2022, but those alerts lapsed, and similar alerts were
   common on ordinary weeks (most raised weeks were false alarms). Optical images under-measured the
-  ice-covered lake, and the simple radar method tested did not separate full from empty.
+  ice-covered lake. Sentinel-1 radar could not map the Shisper lake with a dark-water threshold, although its
+  average backscatter was 1–2 dB lower when the lake was full: a lead for future work.
 - **Main lesson:** with free satellite data and outbursts at only 3 lakes, neither tier is reliable. Poor
   measurement of ice-covered lakes, cloudy weeks and the few outbursts all contribute; this study does not
   separate their effects.
