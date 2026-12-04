@@ -1,0 +1,33 @@
+{
+  "title": "KaraGLOF: glacial lake outburst susceptibility and warning-sign dataset and code, Hunza–Shimshal–Shigar (Karakoram), 2000–2025",
+  "upload_type": "software",
+  "creators": [
+    {
+      "name": "Khan, Inam Ullah",
+      "affiliation": "Independent Researcher, Pakistan",
+      "orcid": "0009-0000-1994-4384"
+    }
+  ],
+  "license": "MIT",
+  "keywords": [
+    "glacial lake outburst flood",
+    "GLOF",
+    "Karakoram",
+    "Hunza",
+    "Shisper",
+    "Khurdopin",
+    "remote sensing",
+    "Google Earth Engine",
+    "susceptibility",
+    "LightGBM",
+    "early warning"
+  ],
+  "notes": "Research prototype, not an official warning system. Code under MIT; derived data under CC BY 4.0, except the river_upa_km2 column in data/labels/lakes_excluded.csv, which comes from MERIT Hydro (Yamazaki et al., 2019, doi:10.1029/2019WR024873) and stays under MERIT Hydro's licence (CC BY-NC 4.0 or ODbL 1.0).",
+  "related_identifiers": [
+    {
+      "identifier": "https://inamjadoon.github.io/KaraGlof/",
+      "relation": "isDocumentedBy",
+      "resource_type": "other"
+    }
+  ]
+}
